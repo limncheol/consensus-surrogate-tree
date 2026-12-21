@@ -1,0 +1,2 @@
+architecture,activation,optimizer,L1,L2,loss,kernel_initializer,batch_size,search_epochs,max_epochs,patience,min_delta,mean_cv_loss,sd_cv_loss,valid_candidates,cv_source
+49-128-48-32-1,sigmoid,sgd,0.0065,0.0085,MSE,Glorot normal,128,350,1000,100,0.01,9.997809410095215,0.6883826031568343,151,archived folds

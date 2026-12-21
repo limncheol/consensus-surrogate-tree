@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -eu
+# Quick uses R only. Validate all R dependencies at build time.
+Rscript --vanilla -e 'for(p in c("readr","dplyr","tibble","rpart","Metrics","keras3","reticulate")) stopifnot(requireNamespace(p, quietly=TRUE))'
+# Match the archived Python 3.11 environment when the build network allows it.
+export UV_PYTHON_INSTALL_DIR=/opt/cst-python
+python3 -m venv /opt/bootstrap
+if /opt/bootstrap/bin/python -m pip install --no-cache-dir uv &&
+   /opt/bootstrap/bin/uv venv --python 3.11 --seed /opt/cst &&
+   /opt/cst/bin/python -m pip install --no-cache-dir keras==3.15.1 tensorflow==2.21.0 numpy==1.26.4 h5py==3.14.0; then
+    echo 'Reference Python backend installed.'
+else
+    echo 'Trying the Python 3.10 compatibility environment for optional retraining.'
+    python3 -m venv /opt/compat
+    if /opt/compat/bin/python -m pip install --no-cache-dir keras==3.12.2 tensorflow==2.20.0 numpy==1.26.4 h5py==3.14.0; then
+        echo 'Compatibility backend installed. Retrained values may differ.'
+    else
+        echo 'Only Quick mode is available in this image.' >&2
+    fi
+fi

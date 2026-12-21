@@ -1,0 +1,2 @@
+activation,optimizer,l1,l2,hidden_layers,first_units,last_units,search_id,CV_loss,CV_loss_SD,fold1_loss,fold2_loss,fold3_loss,fold4_loss,fold5_loss
+sigmoid,sgd,0.0065,0.0085,3,128,32,74,9.997809410095215,0.6883826031568343,10.334925651550291,9.023469924926758,10.243410110473633,9.603919982910156,10.783321380615234

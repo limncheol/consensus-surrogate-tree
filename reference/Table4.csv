@@ -1,0 +1,3 @@
+black_box,method,n_pairs,mean_jaccard
+MLP,CST,4950,0.9040404040404041
+MLP,GST,4950,0.8181818181818182

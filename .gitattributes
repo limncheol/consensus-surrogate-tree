@@ -1,0 +1,4 @@
+* -text
+*.sh text eol=lf
+environment/postInstall text eol=lf
+*.csv linguist-detectable=false

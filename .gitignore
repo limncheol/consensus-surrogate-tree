@@ -1,0 +1,9 @@
+/results/
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db
