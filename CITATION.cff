@@ -2,6 +2,23 @@ cff-version: 1.2.0
 message: "Please cite this software if you use the analysis code."
 type: software
 title: "A Consensus Surrogate Tree for Explainable Automated Essay Scoring"
+version: "1.0.1"
+date-released: 2026-12-22
+abstract: >-
+  This R software compares a consensus surrogate tree and a global surrogate
+  tree as explanations of a multilayer perceptron trained to score essays
+  from ASAP Essay Set 7. It evaluates how closely each tree reproduces the
+  model's predictions, how well its scores agree with human ratings, and how
+  often it selects the same root variable across subsamples. To reproduce
+  Tables 1–4 with the archived cross-validation losses and model predictions,
+  run Rscript --vanilla reproduce.R quick from the repository root.
+  The code is licensed under MIT. The supplied data and reference tables are
+  licensed under CC BY 4.0. The archive excludes the original essay texts.
+keywords:
+  - automated essay scoring
+  - surrogate trees
+  - interpretable machine learning
+  - multilayer perceptron
 authors:
   - family-names: Lim
     given-names: Jincheol
